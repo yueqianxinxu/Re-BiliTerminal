@@ -3,7 +3,7 @@
 set -euo pipefail
 script=$(cd "$(dirname "$0")" && pwd)
 pkg=${1:?test app package}; test_pkg=${2:?instrumentation package}; out=${3:?report directory}
-[[ "$pkg" == com.RobinNotBad.BiliClient.re.test && "$test_pkg" == "$pkg.test" ]]
+[[ "$pkg" == com.yueqianxinxu.BiliClient.test && "$test_pkg" == "$pkg.test" ]]
 [[ $(adb shell getprop ro.kernel.qemu | tr -d '\r') == 1 || $(adb shell getprop ro.boot.qemu | tr -d '\r') == 1 ]]
 mkdir -p "$out"
 priv=$(mktemp -d)

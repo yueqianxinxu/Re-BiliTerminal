@@ -87,7 +87,7 @@ jobs:
           fi
           adb install -r -t apks/app.apk
           adb install -r -t apks/wheel.apk
-          testpkg=com.RobinNotBad.BiliClient.re.test.test
+          testpkg=com.yueqianxinxu.BiliClient.test.test
           timeout 180 adb shell am instrument -w -e suite wheel "$testpkg/com.RobinNotBad.BiliClient.ui.KitkatWatchUiDeviceTest" | tee wheel.log
           grep -F "PASS wheel SDK $1" wheel.log
           if [ "$1" = 28 ]; then

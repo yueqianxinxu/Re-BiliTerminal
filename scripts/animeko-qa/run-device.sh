@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-api=${1:?}; shape=${2:?}; dp=com.RobinNotBad.BiliClient.re.test; tp=$dp.test
+api=${1:?}; shape=${2:?}; dp=com.yueqianxinxu.BiliClient.test; tp=$dp.test
 test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
 test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "$api"
 mkdir -p third-qa-results

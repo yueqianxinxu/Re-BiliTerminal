@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 : "${ANDROID_SERIAL:?Set ANDROID_SERIAL to a disposable emulator-NNNN}"
 : "${ANDROID_SDK_ROOT:=${ANDROID_HOME:-}}"
 : "${ANDROID_SDK_ROOT:?Set ANDROID_SDK_ROOT}"
-: "${APP_ID:=com.RobinNotBad.BiliClient.re.test}"
+: "${APP_ID:=com.yueqianxinxu.BiliClient.test}"
 : "${EXPECTED_API:?Set EXPECTED_API to the test emulator API}"
 [[ "$ANDROID_SERIAL" =~ ^emulator-[0-9]+$ ]] || { echo "Refusing non-emulator device"; exit 2; }
 ADB=(adb -s "$ANDROID_SERIAL")

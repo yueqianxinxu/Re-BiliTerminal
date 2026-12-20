@@ -5,7 +5,7 @@ set -euo pipefail
 adb_e() { timeout 120 adb -e "$@"; }
 [[ "$(adb_e shell getprop ro.build.version.sdk | tr -d '\r')" == 19 ]]
 [[ "$(adb_e shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
-app=com.RobinNotBad.BiliClient.re.test
+app=com.yueqianxinxu.BiliClient.test
 packages=$(adb_e shell pm list packages | tr -d '\r')
 grep -Fxq package:android <<< "$packages"
 ! grep -Fxq "package:$app" <<< "$packages" || exit 1

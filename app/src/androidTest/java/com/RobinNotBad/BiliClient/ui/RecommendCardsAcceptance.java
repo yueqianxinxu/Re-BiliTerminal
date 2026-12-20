@@ -132,7 +132,7 @@ final class RecommendCardsAcceptance {
     void run(Bundle args) throws Exception {
         i.waitForIdleSync();
         require(("goldfish".equals(Build.HARDWARE) || "ranchu".equals(Build.HARDWARE))
-                && "com.RobinNotBad.BiliClient.re.test".equals(target.getPackageName()), "test emulator only");
+                && "com.yueqianxinxu.BiliClient.test".equals(target.getPackageName()), "test emulator only");
         android.accessibilityservice.AccessibilityServiceInfo info = i.getUiAutomation().getServiceInfo();
         info.flags |= android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
                 | android.accessibilityservice.AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;

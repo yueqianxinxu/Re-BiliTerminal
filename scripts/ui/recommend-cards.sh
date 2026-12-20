@@ -16,7 +16,7 @@ a() { timeout 120s adb -e "$@"; }
 prop() { a shell getprop "$1" | tr -d '\r'; }
 [[ "$(prop ro.kernel.qemu)" == 1 || "$(prop ro.boot.qemu)" == 1 ]]
 [[ "$(prop ro.build.version.sdk)" == "$api" ]]
-app=com.RobinNotBad.BiliClient.re.test
+app=com.yueqianxinxu.BiliClient.test
 mkdir -p recommend-evidence
 a shell svc wifi disable
 a shell svc data disable
@@ -75,7 +75,7 @@ for scale in 100 150 180; do
         if (( api >= 21 )); then
             a shell logcat -b crash -d -v raw -s AndroidRuntime:E | tr -d '\r' | awk '
               /^FATAL EXCEPTION:/ { target=0 }
-              /^Process:/ { target=($2 == "com.RobinNotBad.BiliClient.re.test,") }
+              /^Process:/ { target=($2 == "com.yueqianxinxu.BiliClient.test,") }
               target && /^(Caused by: )?[[:alnum:]_.$]+(Exception|Error)(:|$)/ {
                 line=$0; sub(/^Caused by: /,"",line); sub(/:.*/,"",line); print "exception=" line
               }

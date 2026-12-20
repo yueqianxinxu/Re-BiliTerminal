@@ -47,7 +47,7 @@ jobs:
           adb shell wm size | grep -F '240x240' || adb shell wm size 240x240
           adb shell wm density | grep -E ': 160' || adb shell wm density 160
           adb shell input keyevent 82
-          app=com.RobinNotBad.BiliClient.re.test
+          app=com.yueqianxinxu.BiliClient.test
           adb install -t app/build/outputs/apk/debug/app-debug.apk | grep Success
           adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk | grep Success
           for scale in 100 150 180; do

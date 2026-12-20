@@ -9,7 +9,7 @@ device() { timeout 150s adb -e "$@"; }
 prop() { device shell getprop "$1" | tr -d '\r'; }
 [[ "$(prop ro.kernel.qemu)" == 1 || "$(prop ro.boot.qemu)" == 1 ]]
 [[ "$(prop ro.build.version.sdk)" == "$api" ]]
-app=com.RobinNotBad.BiliClient.re.test
+app=com.yueqianxinxu.BiliClient.test
 runner="$app.test/com.RobinNotBad.BiliClient.ui.KitkatWatchUiDeviceTest"
 # Old Dalvik can mix linker diagnostics into the shell stdout. Require a real Android
 # package-manager response and test exact package records, not whether stdout is empty.

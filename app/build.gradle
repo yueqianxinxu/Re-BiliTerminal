@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         //作为独立分支使用的新包名，与上游哔哩终端互不覆盖、可共存
-        applicationId "com.RobinNotBad.BiliClient.re"
+        applicationId "com.yueqianxinxu.BiliClient"
         minSdk 19
         //noinspection ExpiredTargetSdkVersion
         targetSdk 26

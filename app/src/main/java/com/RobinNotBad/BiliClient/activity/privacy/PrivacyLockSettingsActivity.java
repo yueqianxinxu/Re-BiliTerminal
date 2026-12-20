@@ -302,7 +302,7 @@ public class PrivacyLockSettingsActivity extends BaseActivity {
      *
      * <p>清单里别名写相对名（.LauncherCalculator），AGP 按 <b>namespace</b> 展开成
      * com.RobinNotBad.BiliClient.LauncherCalculator；getPackageName() 返回的却是
-     * <b>applicationId</b>（com.RobinNotBad.BiliClient.re）。差一个后缀，拼出来的组件系统里不存在：
+     * <b>applicationId</b>（现在是 com.yueqianxinxu.BiliClient）。两者不一致，拼出来的组件系统里不存在：
      * 2026-10-31 真机日志 IllegalArgumentException: Component class
      * com.RobinNotBad.BiliClient.re.LauncherCalculator does not exist in com.RobinNotBad.BiliClient.re。
      *

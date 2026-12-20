@@ -5,7 +5,7 @@ set -Eeuo pipefail
 [[ "${GITHUB_ACTIONS:-}" == true && "${UI_ACCEPTANCE_RUN:-}" == true ]] || exit 2
 export ANDROID_SERIAL="${ANDROID_SERIAL:-emulator-5554}"
 [[ "$ANDROID_SERIAL" =~ ^emulator-[0-9]+$ ]] || exit 2
-PKG=com.RobinNotBad.BiliClient.re.test
+PKG=com.yueqianxinxu.BiliClient.test
 LAUNCH="$PKG/com.RobinNotBad.BiliClient.LauncherDefault"
 REPORT="$UI_REPORT_DIR"
 mkdir -p "$REPORT"/{install,logcat}

@@ -6,7 +6,7 @@ set -Eeuo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null || pwd)
 cd "$ROOT"
-PKG="${UI_PKG:-com.RobinNotBad.BiliClient.re.test}"
+PKG="${UI_PKG:-com.yueqianxinxu.BiliClient.test}"
 REPORT="${UI_REPORT_DIR:-ui-report}"
 APK_DIR="${UI_APK_DIR:-ui-apk}"
 mkdir -p "$REPORT"/{screenshots,logcat,diff}

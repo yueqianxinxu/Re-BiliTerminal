@@ -6,7 +6,7 @@ set -euo pipefail
 if [[ $# != 2 ]]; then echo "usage: $0 <debug-app-package> <test-package>" >&2; exit 2; fi
 package=$1
 test_package=$2
-[[ "$package" == com.RobinNotBad.BiliClient.re.test && "$test_package" == "$package.test" ]] || {
+[[ "$package" == com.yueqianxinxu.BiliClient.test && "$test_package" == "$package.test" ]] || {
     echo 'Refusing non-debug app/test package.' >&2; exit 2;
 }
 if [[ -z "${ANDROID_SERIAL:-}" ]]; then

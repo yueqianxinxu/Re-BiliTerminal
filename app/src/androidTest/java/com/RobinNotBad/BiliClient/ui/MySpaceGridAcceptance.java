@@ -44,7 +44,7 @@ public final class MySpaceGridAcceptance extends Instrumentation {
         waitForIdleSync();
         Context target = getTargetContext();
         require(Build.VERSION.SDK_INT == 19 && ("goldfish".equals(Build.HARDWARE) || "ranchu".equals(Build.HARDWARE))
-                && "com.RobinNotBad.BiliClient.re.test".equals(target.getPackageName()), "unexpected target");
+                && "com.yueqianxinxu.BiliClient.test".equals(target.getPackageName()), "unexpected target");
         SharedPreferences prefs = target.getSharedPreferences("default", 0);
         require(prefs.getLong("mid", 0L) == 0L, "requires an empty test account");
         require(prefs.edit().putBoolean("setup", true).putBoolean("disclaimer_shown", true)

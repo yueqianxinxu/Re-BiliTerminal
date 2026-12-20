@@ -9,7 +9,7 @@ test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "$api"
 aapt="${AAPT:-$(find "${ANDROID_SDK_ROOT:-${ANDROID_HOME:?}}/build-tools" -name aapt | sort -V | tail -1)}"
 pkg(){ "$aapt" dump badging "$1" | sed -n "s/^package: name='\([^']*\)'.*/\1/p"; }
 dp=$(pkg "$debug"); tp=$(pkg "$tests")
-test "$dp" = "com.RobinNotBad.BiliClient.re.test"; test "$tp" = "$dp.test"
+test "$dp" = "com.yueqianxinxu.BiliClient.test"; test "$tp" = "$dp.test"
 out="${DASH_REWRITE_OUTPUT:-dash-core-qa-device}"; test ! -e "$out"; mkdir -p "$out"; priv=$(mktemp -d);server=''
 cleanup(){ if [[ -n "$server" ]]; then kill "$server" 2>/dev/null || :;wait "$server" 2>/dev/null || :; fi; rm -rf "$priv"; }
 trap cleanup EXIT

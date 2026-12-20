@@ -4,7 +4,7 @@ set -euo pipefail
 fixture=${1:?fixture directory required}
 suite=${2:-candidate}
 case "$suite" in baseline|candidate) ;; *) echo 'Expected baseline or candidate';exit 2;; esac
-app=com.RobinNotBad.BiliClient.re.test
+app=com.yueqianxinxu.BiliClient.test
 runner="$app.test/androidx.test.runner.AndroidJUnitRunner"
 adb=${ADB:-adb}
 if [ "$("$adb" shell getprop ro.kernel.qemu | tr -d '\r')" != 1 ] &&

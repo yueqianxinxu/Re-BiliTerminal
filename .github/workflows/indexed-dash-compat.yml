@@ -41,7 +41,7 @@ jobs:
           aapt="$(find "$sdk/build-tools" -name aapt -print | sort -V | tail -1)"
           release="$(find app/build/outputs/apk/release -name '*.apk' -print -quit)"
           "$aapt" dump badging "$release" > "$RUNNER_TEMP/release-badging"
-          grep -F "package: name='com.RobinNotBad.BiliClient.re'" "$RUNNER_TEMP/release-badging"
+          grep -F "package: name='com.yueqianxinxu.BiliClient'" "$RUNNER_TEMP/release-badging"
           grep -F "sdkVersion:'19'" "$RUNNER_TEMP/release-badging"
           python3 scripts/ijk-api19/verify-ijk-package.py "$release" armeabi-v7a
           mkdir -p dash-compat-apks
