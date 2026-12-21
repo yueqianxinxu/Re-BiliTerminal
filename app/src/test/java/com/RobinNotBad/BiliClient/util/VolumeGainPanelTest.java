@@ -8,6 +8,7 @@ public class VolumeGainPanelTest {
 
     @Test
     public void crownStepsOneSystemVolumeLevel() {
+        //兼容旧引用的轴值常量保持 1.0；实际步进走 RoundPlayerUi.takeCrownSteps 的像素口径
         assertEquals(1.0f, VolumeGainPanel.CROWN_AXIS_PER_STEP, 0.0001f);
     }
 

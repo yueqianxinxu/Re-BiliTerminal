@@ -29,7 +29,10 @@ public final class VolumeGainPanel {
     /** 历史偏好键，保留兼容；新实现不读写 */
     public static final String KEY = "player_volume_gain";
 
-    /** 表冠一格 = 系统媒体音量一档（手表常见一档约 5~20%，比软件 1% 更跟手） */
+    /**
+     * 兼容旧引用保留：表冠步进已改为按普通页面同源的滚动像素累积
+     * （见 {@link RoundPlayerUi#takeCrownSteps}），不再直接拿轴值当步数。
+     */
     public static final float CROWN_AXIS_PER_STEP = 1.0f;
     /** 兼容旧引用：以前是 1% 一档，现在语义为"一档系统音量" */
     public static final float CROWN_AXIS_PER_PERCENT = CROWN_AXIS_PER_STEP;
@@ -231,12 +234,12 @@ public final class VolumeGainPanel {
                 })
                 .show();
         //表冠在独立 Dialog 窗口不经过 Activity 的全局拦截，给内容根节点单独接上。
-        //一格 = 一档系统音量；未满一步也消费，避免事件漏到背后页面。
+        //和播放页一样按像素口径累积：每档约 VOLUME_STEP_DP，兼容各厂商轴值密度。
         final float[] crownSteps = new float[1];
         View.OnGenericMotionListener crownListener = (v, event) -> {
             if (!RotaryScrollHelper.isRotaryScroll(event)) return false;
-            float axis = RotaryScrollHelper.rotaryAxisValue(event);
-            int steps = RotaryScrollHelper.takeSteps(crownSteps, axis, CROWN_AXIS_PER_STEP);
+            int steps = RoundPlayerUi.takeCrownSteps(crownSteps, event, activity,
+                    RoundPlayerUi.VOLUME_STEP_DP);
             if (steps == 0) return true;
             int applied = stepLevels(steps);
             if (applied >= 0) {

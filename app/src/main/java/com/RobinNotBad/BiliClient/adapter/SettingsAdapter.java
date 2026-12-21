@@ -29,6 +29,7 @@ import com.RobinNotBad.BiliClient.util.GlideUtil;
 import com.RobinNotBad.BiliClient.util.IjkBackend;
 import com.RobinNotBad.BiliClient.util.Logu;
 import com.RobinNotBad.BiliClient.util.MsgUtil;
+import com.RobinNotBad.BiliClient.util.RoundPlayerUi;
 import com.RobinNotBad.BiliClient.util.RoundQookie;
 import com.RobinNotBad.BiliClient.util.RotaryScrollHelper;
 import com.RobinNotBad.BiliClient.util.VolumeGainPanel;
@@ -528,9 +529,9 @@ public class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                 SettingSection section = bound;
                 if (section == null || !VolumeGainPanel.KEY.equals(section.id)) return false;
                 if (!RotaryScrollHelper.isRotaryScroll(event)) return false;
-                float axis = RotaryScrollHelper.rotaryAxisValue(event);
-                int steps = RotaryScrollHelper.takeSteps(crownSteps, axis,
-                        VolumeGainPanel.CROWN_AXIS_PER_STEP);
+                //与播放页同一像素口径，避免 OPPO 等高密度轴值下几度就走满音量
+                int steps = RoundPlayerUi.takeCrownSteps(crownSteps, event, v.getContext(),
+                        RoundPlayerUi.VOLUME_STEP_DP);
                 if (steps == 0) return true;
                 int current;
                 try {
